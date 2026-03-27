@@ -15,22 +15,36 @@ It runs as a background-only menu bar app, listens for global shortcuts, and use
 
 ## 🚀 What It Does
 
-- 🧲 Snap the frontmost window to the left half of the screen
-- 🧲 Snap the frontmost window to the right half of the screen
-- 🧲 Snap the frontmost window to the top half of the screen
-- 🧲 Snap the frontmost window to the bottom half of the screen
+- 🧲 Snap the frontmost window to left, right, top, and bottom halves
+- 🧲 Snap the frontmost window into all four screen quarters
+- 🗖 Maximize the active window
+- 🎯 Center the active window in a 70% layout
+- ↩️ Restore the most recent snapped window to its previous frame
 - 🎛️ Adjust window gap spacing from Preferences
 - 🧠 Remember recent layout actions for lightweight history
 - 🍎 Stay out of the Dock as a background-only menu bar agent
 
 ## ⌨️ Default Shortcuts
 
-AuraSnap uses:
+Half layouts:
 
 - `Command + Option + Left Arrow`
 - `Command + Option + Right Arrow`
 - `Command + Option + Up Arrow`
 - `Command + Option + Down Arrow`
+
+Quarter layouts:
+
+- `Command + Option + Shift + Left Arrow` for top-left
+- `Command + Option + Shift + Up Arrow` for top-right
+- `Command + Option + Shift + Down Arrow` for bottom-left
+- `Command + Option + Shift + Right Arrow` for bottom-right
+
+Utility actions:
+
+- `Command + Option + Return` to maximize
+- `Command + Option + C` to center the active window
+- `Command + Option + Z` to restore the previous frame
 
 ## 🪶 Why AuraSnap
 
@@ -60,21 +74,24 @@ Important first-run note:
 
 ## 🛠️ Current Status
 
-AuraSnap currently includes the first working vertical slice:
+AuraSnap currently includes:
 
 - Menu bar control surface
 - Preferences window
 - Accessibility permission flow
-- Global shortcut monitoring
+- Native global shortcut monitoring
 - Native screen geometry calculations
 - Frontmost window snapping via `AXUIElement`
+- Half, quarter, maximize, center, and restore actions
+- Lightweight layout history stored in user defaults
 
 ## 📸 How It Works
 
 1. Launch AuraSnap.
 2. Grant Accessibility access when prompted.
 3. Use the keyboard shortcuts to snap the active window instantly.
-4. Open Preferences to tune the gap size.
+4. Use restore to jump the last snapped window back to its prior frame.
+5. Open Preferences to tune the gap size or trigger layouts manually.
 
 ## 🔐 Permissions
 
@@ -87,11 +104,11 @@ If access has not been granted yet, AuraSnap can:
 
 ## 🧭 Roadmap
 
-- 🗂️ Smarter layout presets
 - 🪟 Multi-window workflows
 - 🧩 App-aware snapping suggestions
-- ⚡ More layout shapes and custom bindings
-- 💾 Expanded layout history and restore actions
+- ⚡ Custom bindings
+- 💾 Expanded layout history
+- 🖥️ Better multi-display awareness
 
 ## 🏗️ Development
 
