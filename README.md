@@ -13,6 +13,8 @@ AuraSnap is a lightweight macOS window manager built for people who want fast, p
 
 It runs as a background-only menu bar app, listens for global shortcuts, and uses native macOS Accessibility APIs to move and resize windows with minimal overhead.
 
+Minimum supported OS: macOS 15.0
+
 ## 🚀 What It Does
 
 - 🧲 Snap the frontmost window to left, right, top, and bottom halves
