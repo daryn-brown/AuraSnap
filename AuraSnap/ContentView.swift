@@ -29,12 +29,6 @@ struct ContentView: View {
                 Text("Use Command + Option + Arrow for halves, add Shift for quarters, Return to maximize, C to center, and Z to restore.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-
-                if let accessibilityHelpText = controller.accessibilityHelpText, !controller.accessibilityAuthorized {
-                    Text(accessibilityHelpText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
             }
 
             Section("Layout") {
@@ -82,8 +76,5 @@ struct ContentView: View {
         .formStyle(.grouped)
         .padding(20)
         .frame(minWidth: 560, minHeight: 520)
-        .onAppear {
-            controller.refreshAccessibilityAuthorization()
-        }
     }
 }

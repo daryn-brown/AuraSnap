@@ -95,7 +95,7 @@ actor WindowManager {
 
     private func frontmostWindowContext() async throws -> (application: NSRunningApplication, windowElement: AXUIElement) {
         let isTrusted = await MainActor.run {
-            AccessibilityAuthorizer.isTrusted()
+            AccessibilityAuthorizer.isTrusted(prompt: false)
         }
 
         guard isTrusted else {
