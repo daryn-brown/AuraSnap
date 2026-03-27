@@ -17,7 +17,7 @@ jobs:
       - name: Check Out Repository
         uses: actions/checkout@v4
 
-      - name: Build ZIP Package
+      - name: Build DMG Package
         env:
           AURASNAP_UNSIGNED: "1"
         run: |
