@@ -1,8 +1,8 @@
 # ✨ AuraSnap
 
 <p align="center">
-  <a href="https://github.com/daryn-brown/AuraSnap/releases/latest/download/AuraSnap-macOS.zip">
-    <img src="https://img.shields.io/badge/Download-Latest%20macOS%20Build-0A84FF?style=for-the-badge&logo=apple" alt="Download AuraSnap for macOS">
+  <a href="https://github.com/daryn-brown/AuraSnap/releases/latest/download/AuraSnap-macOS.dmg">
+    <img src="https://img.shields.io/badge/Download-Latest%20macOS%20DMG-0A84FF?style=for-the-badge&logo=apple" alt="Download AuraSnap for macOS">
   </a>
   <a href="https://github.com/daryn-brown/AuraSnap/releases">
     <img src="https://img.shields.io/badge/View-All%20Releases-1F2937?style=for-the-badge&logo=github" alt="View AuraSnap releases">
@@ -57,13 +57,13 @@ Utility actions:
 
 ## 📦 Downloading AuraSnap
 
-The button at the top of this README points to the latest packaged macOS build from GitHub Releases.
+The button at the top of this README points to the latest packaged macOS DMG from GitHub Releases.
 
 Current tester flow:
 
-- Download `AuraSnap-macOS.zip`
-- Unzip it
-- Move `AuraSnap.app` into `Applications` if you want
+- Download `AuraSnap-macOS.dmg`
+- Open the DMG
+- Drag `AuraSnap.app` into `Applications`
 - Launch the app and grant Accessibility access
 
 Important first-run note:
@@ -127,7 +127,7 @@ xcodebuild -project AuraSnap.xcodeproj \
   build
 ```
 
-Package a shareable ZIP locally:
+Package a shareable DMG locally:
 
 ```bash
 chmod +x scripts/package_release.sh
@@ -137,10 +137,10 @@ chmod +x scripts/package_release.sh
 This creates:
 
 ```text
-dist/AuraSnap-macOS.zip
+dist/AuraSnap-macOS.dmg
 ```
 
-For CI and GitHub Releases, the repo includes `.github/workflows/package-release.yml`, which builds the app on macOS and uploads the ZIP as a release asset.
+For CI and GitHub Releases, the repo includes `.github/workflows/package-release.yml`, which builds the app on macOS and uploads the DMG as a release asset.
 
 ## ❤️ Built for macOS
 
