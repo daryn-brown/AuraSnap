@@ -5,67 +5,82 @@ struct MenuBarView: View {
     @AppStorage(AppStorageKeys.gapSize) private var gapSize = 0.0
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 4) {
-                Label(
-                    controller.accessibilityAuthorized ? "Accessibility Ready" : "Accessibility Required",
-                    systemImage: controller.accessibilityAuthorized ? "checkmark.shield" : "exclamationmark.shield"
-                )
-                .font(.headline)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label(
+                        controller.accessibilityAuthorized ? "Accessibility Ready" : "Accessibility Required",
+                        systemImage: controller.accessibilityAuthorized ? "checkmark.shield" : "exclamationmark.shield"
+                    )
+                    .font(.headline)
 
-                Text(controller.statusMessage)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
-                if let lastLayoutSummary = controller.lastLayoutSummary {
-                    Text(lastLayoutSummary)
+                    Text(controller.statusMessage)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                }
-            }
 
-            HStack(spacing: 8) {
-                Button("Grant Access") {
-                    controller.requestAccessibilityAuthorization()
+                    if let lastLayoutSummary = controller.lastLayoutSummary {
+                        Text(lastLayoutSummary)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
-                Button("Open Settings") {
-                    controller.openAccessibilitySettings()
-                }
-            }
+                HStack(spacing: 8) {
+                    Button("Grant Access") {
+                        controller.requestAccessibilityAuthorization()
+                    }
 
-            VStack(alignment: .leading, spacing: 8) {
+                    Button("Open Settings") {
+                        controller.openAccessibilitySettings()
+                    }
+                }
+
                 Text("Gap: \(Int(gapSize)) px")
                     .font(.subheadline)
 
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), spacing: 8) {
-                    ForEach(SnapCommand.allCases) { command in
-                        Button {
-                            controller.trigger(command)
-                        } label: {
-                            Label(command.title, systemImage: command.symbolName)
-                                .frame(maxWidth: .infinity)
-                        }
-                        .disabled(!controller.accessibilityAuthorized)
+                SnapCommandRowsView(
+                    controller: controller,
+                    commands: SnapCommand.halfCommands,
+                    title: "Half Layouts",
+                    subtitle: "Use Command + Option with the arrow keys."
+                )
+
+                SnapCommandRowsView(
+                    controller: controller,
+                    commands: SnapCommand.quarterCommands,
+                    title: "Quarter Layouts",
+                    subtitle: "Add Shift to reach the four corners."
+                )
+
+                SnapCommandRowsView(
+                    controller: controller,
+                    commands: SnapCommand.utilityCommands,
+                    title: "Utility Actions",
+                    subtitle: "Maximize, center, or restore the last snap."
+                )
+
+                if !controller.canRestore {
+                    Text("Restore becomes available after the first successful snap.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Divider()
+
+                HStack {
+                    SettingsLink {
+                        Label("Preferences", systemImage: "gearshape")
+                    }
+
+                    Spacer()
+
+                    Button("Quit") {
+                        controller.terminate()
                     }
                 }
             }
-
-            Divider()
-
-            HStack {
-                SettingsLink {
-                    Label("Preferences", systemImage: "gearshape")
-                }
-
-                Spacer()
-
-                Button("Quit") {
-                    controller.terminate()
-                }
-            }
+            .padding(14)
         }
-        .padding(14)
-        .frame(width: 300)
+        .frame(width: 360, height: 520)
     }
 }

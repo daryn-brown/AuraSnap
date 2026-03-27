@@ -26,7 +26,7 @@ struct ContentView: View {
                     }
                 }
 
-                Text("Global shortcut: Command + Option + Arrow Keys")
+                Text("Use Command + Option + Arrow for halves, add Shift for quarters, Return to maximize, C to center, and Z to restore.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -42,21 +42,28 @@ struct ContentView: View {
                 Text("Gap changes apply to the next snap and are stored with AppStorage.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-            }
 
-            Section("Manual Test") {
-                HStack {
-                    ForEach(SnapCommand.allCases) { command in
-                        Button(command.title) {
-                            controller.trigger(command)
-                        }
-                        .disabled(!controller.accessibilityAuthorized)
-                    }
+                if !controller.canRestore {
+                    Text("Restore is enabled after AuraSnap records at least one snap in layout history.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
 
+            Section("Half Layouts") {
+                SnapCommandRowsView(controller: controller, commands: SnapCommand.halfCommands)
+            }
+
+            Section("Quarter Layouts") {
+                SnapCommandRowsView(controller: controller, commands: SnapCommand.quarterCommands)
+            }
+
+            Section("Utility Actions") {
+                SnapCommandRowsView(controller: controller, commands: SnapCommand.utilityCommands)
+            }
+
             if let lastLayoutSummary = controller.lastLayoutSummary {
-                Section("Last Snap") {
+                Section("Last Action") {
                     Text(lastLayoutSummary)
                 }
             }
@@ -68,6 +75,6 @@ struct ContentView: View {
         }
         .formStyle(.grouped)
         .padding(20)
-        .frame(minWidth: 480, minHeight: 360)
+        .frame(minWidth: 560, minHeight: 520)
     }
 }

@@ -20,6 +20,7 @@
 		AA00000B2F7631D1003DB85F /* AppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000B2F7631D1003DB85F /* AppController.swift */; };
 		AA00000C2F7631D1003DB85F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000C2F7631D1003DB85F /* AppDelegate.swift */; };
 		AA00000D2F7631D1003DB85F /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000D2F7631D1003DB85F /* MenuBarView.swift */; };
+		AA00000E2F7631D1003DB85F /* SnapCommandRowsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000E2F7631D1003DB85F /* SnapCommandRowsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,6 +38,7 @@
 		AB00000B2F7631D1003DB85F /* AppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppController.swift; sourceTree = "<group>"; };
 		AB00000C2F7631D1003DB85F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AB00000D2F7631D1003DB85F /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		AB00000E2F7631D1003DB85F /* SnapCommandRowsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapCommandRowsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,12 +72,13 @@
 				AB0000012F7631D1003DB85F /* ContentView.swift */,
 				AB0000072F7631D1003DB85F /* LayoutEngine.swift */,
 				AB0000082F7631D1003DB85F /* LayoutHistoryStore.swift */,
-				AB00000D2F7631D1003DB85F /* MenuBarView.swift */,
-				AB00000A2F7631D1003DB85F /* ShortcutManager.swift */,
-				AB0000062F7631D1003DB85F /* SnapCommand.swift */,
-				AB0000092F7631D1003DB85F /* WindowManager.swift */,
-			);
-			path = AuraSnap;
+					AB00000D2F7631D1003DB85F /* MenuBarView.swift */,
+					AB00000A2F7631D1003DB85F /* ShortcutManager.swift */,
+					AB0000062F7631D1003DB85F /* SnapCommand.swift */,
+					AB00000E2F7631D1003DB85F /* SnapCommandRowsView.swift */,
+					AB0000092F7631D1003DB85F /* WindowManager.swift */,
+				);
+				path = AuraSnap;
 			sourceTree = "<group>";
 		};
 		1A2450062F7631D1003DB85F /* Products */ = {
@@ -165,12 +168,13 @@
 				AA0000022F7631D1003DB85F /* AuraSnapApp.swift in Sources */,
 				AA0000012F7631D1003DB85F /* ContentView.swift in Sources */,
 				AA0000072F7631D1003DB85F /* LayoutEngine.swift in Sources */,
-				AA0000082F7631D1003DB85F /* LayoutHistoryStore.swift in Sources */,
-				AA00000D2F7631D1003DB85F /* MenuBarView.swift in Sources */,
-				AA00000A2F7631D1003DB85F /* ShortcutManager.swift in Sources */,
-				AA0000062F7631D1003DB85F /* SnapCommand.swift in Sources */,
-				AA0000092F7631D1003DB85F /* WindowManager.swift in Sources */,
-			);
+					AA0000082F7631D1003DB85F /* LayoutHistoryStore.swift in Sources */,
+					AA00000D2F7631D1003DB85F /* MenuBarView.swift in Sources */,
+					AA00000A2F7631D1003DB85F /* ShortcutManager.swift in Sources */,
+					AA0000062F7631D1003DB85F /* SnapCommand.swift in Sources */,
+					AA00000E2F7631D1003DB85F /* SnapCommandRowsView.swift in Sources */,
+					AA0000092F7631D1003DB85F /* WindowManager.swift in Sources */,
+				);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
