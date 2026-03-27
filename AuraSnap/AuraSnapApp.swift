@@ -1,17 +1,17 @@
-//
-//  AuraSnapApp.swift
-//  AuraSnap
-//
-//  Created by Daryn Brown on 2026-03-26.
-//
-
 import SwiftUI
 
 @main
 struct AuraSnapApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("AuraSnap", systemImage: "rectangle.split.2x1") {
+            MenuBarView(controller: appDelegate.controller)
+        }
+        .menuBarExtraStyle(.window)
+
+        Settings {
+            ContentView(controller: appDelegate.controller)
         }
     }
 }
