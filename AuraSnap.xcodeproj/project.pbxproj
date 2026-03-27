@@ -60,6 +60,14 @@
 			);
 			sourceTree = "<group>";
 		};
+		1A2450062F7631D1003DB85F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A2450052F7631D1003DB85F /* AuraSnap.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		1A2450072F7631D1003DB85F /* AuraSnap */ = {
 			isa = PBXGroup;
 			children = (
@@ -72,21 +80,13 @@
 				AB0000012F7631D1003DB85F /* ContentView.swift */,
 				AB0000072F7631D1003DB85F /* LayoutEngine.swift */,
 				AB0000082F7631D1003DB85F /* LayoutHistoryStore.swift */,
-					AB00000D2F7631D1003DB85F /* MenuBarView.swift */,
-					AB00000A2F7631D1003DB85F /* ShortcutManager.swift */,
-					AB0000062F7631D1003DB85F /* SnapCommand.swift */,
-					AB00000E2F7631D1003DB85F /* SnapCommandRowsView.swift */,
-					AB0000092F7631D1003DB85F /* WindowManager.swift */,
-				);
-				path = AuraSnap;
-			sourceTree = "<group>";
-		};
-		1A2450062F7631D1003DB85F /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				1A2450052F7631D1003DB85F /* AuraSnap.app */,
+				AB00000D2F7631D1003DB85F /* MenuBarView.swift */,
+				AB00000A2F7631D1003DB85F /* ShortcutManager.swift */,
+				AB0000062F7631D1003DB85F /* SnapCommand.swift */,
+				AB00000E2F7631D1003DB85F /* SnapCommandRowsView.swift */,
+				AB0000092F7631D1003DB85F /* WindowManager.swift */,
 			);
-			name = Products;
+			path = AuraSnap;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -168,13 +168,13 @@
 				AA0000022F7631D1003DB85F /* AuraSnapApp.swift in Sources */,
 				AA0000012F7631D1003DB85F /* ContentView.swift in Sources */,
 				AA0000072F7631D1003DB85F /* LayoutEngine.swift in Sources */,
-					AA0000082F7631D1003DB85F /* LayoutHistoryStore.swift in Sources */,
-					AA00000D2F7631D1003DB85F /* MenuBarView.swift in Sources */,
-					AA00000A2F7631D1003DB85F /* ShortcutManager.swift in Sources */,
-					AA0000062F7631D1003DB85F /* SnapCommand.swift in Sources */,
-					AA00000E2F7631D1003DB85F /* SnapCommandRowsView.swift in Sources */,
-					AA0000092F7631D1003DB85F /* WindowManager.swift in Sources */,
-				);
+				AA0000082F7631D1003DB85F /* LayoutHistoryStore.swift in Sources */,
+				AA00000D2F7631D1003DB85F /* MenuBarView.swift in Sources */,
+				AA00000A2F7631D1003DB85F /* ShortcutManager.swift in Sources */,
+				AA0000062F7631D1003DB85F /* SnapCommand.swift in Sources */,
+				AA00000E2F7631D1003DB85F /* SnapCommandRowsView.swift in Sources */,
+				AA0000092F7631D1003DB85F /* WindowManager.swift in Sources */,
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -306,6 +306,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DY7WG3DZ3B;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = NO;
@@ -337,6 +338,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DY7WG3DZ3B;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = NO;
