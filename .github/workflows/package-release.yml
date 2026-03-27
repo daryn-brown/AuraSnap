@@ -28,11 +28,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AuraSnap-macOS
-          path: dist/AuraSnap-macOS.zip
+          path: dist/AuraSnap-macOS.dmg
 
       - name: Upload Release Asset
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" dist/AuraSnap-macOS.zip --clobber
+        run: gh release upload "$RELEASE_TAG" dist/AuraSnap-macOS.dmg --clobber
