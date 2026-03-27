@@ -9,6 +9,8 @@ actor WindowManager {
         case missingFrontmostApplication
         case missingWindow
         case missingScreen
+        case nothingToRestore
+        case restoreTargetNotFrontmost(expectedApplication: String)
         case unreadableFrame
         case unsupportedWindow
         case axFailure(AXError)
@@ -23,6 +25,10 @@ actor WindowManager {
                 "The active application does not expose a focused window."
             case .missingScreen:
                 "AuraSnap could not determine which display owns the focused window."
+            case .nothingToRestore:
+                "There is no previous snap to restore."
+            case .restoreTargetNotFrontmost(let expectedApplication):
+                "Bring \(expectedApplication) to the front, then run Restore again."
             case .unreadableFrame:
                 "AuraSnap could not read the focused window frame."
             case .unsupportedWindow:
@@ -39,7 +45,55 @@ actor WindowManager {
         self.historyStore = historyStore
     }
 
-    func snapFrontmostWindow(using command: SnapCommand) async throws -> LayoutHistoryEntry {
+    func perform(_ command: SnapCommand) async throws -> LayoutHistoryEntry {
+        switch command {
+        case .restore:
+            try await restoreMostRecentWindow()
+        default:
+            try await snapFrontmostWindow(using: command)
+        }
+    }
+
+    private func snapFrontmostWindow(using command: SnapCommand) async throws -> LayoutHistoryEntry {
+        let context = try await frontmostWindowContext()
+        let originalFrame = try frame(for: context.windowElement)
+        guard let visibleFrame = await MainActor.run(body: { LayoutEngine.visibleFrame(for: originalFrame) }) else {
+            throw WindowManagerError.missingScreen
+        }
+
+        let gapSize = CGFloat(UserDefaults.standard.double(forKey: AppStorageKeys.gapSize))
+        let targetFrame = LayoutEngine.targetFrame(for: command, visibleFrame: visibleFrame, gapSize: gapSize)
+        try set(frame: targetFrame, for: context.windowElement)
+
+        let entry = LayoutHistoryEntry(
+            applicationName: context.application.localizedName ?? context.application.bundleIdentifier ?? "Unknown App",
+            bundleIdentifier: context.application.bundleIdentifier,
+            command: command,
+            originalFrame: originalFrame,
+            targetFrame: targetFrame
+        )
+
+        await historyStore.record(entry)
+        return entry
+    }
+
+    private func restoreMostRecentWindow() async throws -> LayoutHistoryEntry {
+        guard let latestEntry = await historyStore.latestEntry() else {
+            throw WindowManagerError.nothingToRestore
+        }
+
+        let context = try await frontmostWindowContext()
+        if let expectedBundleIdentifier = latestEntry.bundleIdentifier,
+           context.application.bundleIdentifier != expectedBundleIdentifier {
+            throw WindowManagerError.restoreTargetNotFrontmost(expectedApplication: latestEntry.applicationName)
+        }
+
+        try set(frame: latestEntry.originalFrame.rect, for: context.windowElement)
+        await historyStore.removeEntry(id: latestEntry.id)
+        return latestEntry
+    }
+
+    private func frontmostWindowContext() async throws -> (application: NSRunningApplication, windowElement: AXUIElement) {
         let isTrusted = await MainActor.run {
             AccessibilityAuthorizer.isTrusted(prompt: false)
         }
@@ -55,26 +109,7 @@ actor WindowManager {
         let appElement = AXUIElementCreateApplication(application.processIdentifier)
         let windowElement = try focusedWindow(for: appElement)
         try ensureWindowIsSettable(windowElement)
-
-        let originalFrame = try frame(for: windowElement)
-        guard let visibleFrame = await MainActor.run(body: { LayoutEngine.visibleFrame(for: originalFrame) }) else {
-            throw WindowManagerError.missingScreen
-        }
-
-        let gapSize = CGFloat(UserDefaults.standard.double(forKey: AppStorageKeys.gapSize))
-        let targetFrame = LayoutEngine.targetFrame(for: command, visibleFrame: visibleFrame, gapSize: gapSize)
-        try set(frame: targetFrame, for: windowElement)
-
-        let entry = LayoutHistoryEntry(
-            applicationName: application.localizedName ?? application.bundleIdentifier ?? "Unknown App",
-            bundleIdentifier: application.bundleIdentifier,
-            command: command,
-            originalFrame: originalFrame,
-            targetFrame: targetFrame
-        )
-
-        await historyStore.record(entry)
-        return entry
+        return (application, windowElement)
     }
 
     private func focusedWindow(for application: AXUIElement) throws -> AXUIElement {

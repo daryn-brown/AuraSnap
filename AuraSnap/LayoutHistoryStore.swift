@@ -14,6 +14,10 @@ struct LayoutHistoryEntry: Codable, Sendable, Identifiable {
             width = rect.size.width
             height = rect.size.height
         }
+
+        nonisolated var rect: CGRect {
+            CGRect(x: x, y: y, width: width, height: height)
+        }
     }
 
     let id: UUID
@@ -68,11 +72,12 @@ actor LayoutHistoryStore {
             entries.removeLast(entries.count - historyLimit)
         }
 
-        guard let encoded = try? encoder.encode(entries) else {
-            return
-        }
+        saveEntries(entries)
+    }
 
-        defaults.set(encoded, forKey: AppStorageKeys.layoutHistory)
+    func removeEntry(id: UUID) {
+        let entries = loadEntries().filter { $0.id != id }
+        saveEntries(entries)
     }
 
     private func loadEntries() -> [LayoutHistoryEntry] {
@@ -84,5 +89,13 @@ actor LayoutHistoryStore {
         }
 
         return entries
+    }
+
+    private func saveEntries(_ entries: [LayoutHistoryEntry]) {
+        guard let encoded = try? encoder.encode(entries) else {
+            return
+        }
+
+        defaults.set(encoded, forKey: AppStorageKeys.layoutHistory)
     }
 }
