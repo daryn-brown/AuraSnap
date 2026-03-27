@@ -1,5 +1,14 @@
 # ✨ AuraSnap
 
+<p align="center">
+  <a href="https://github.com/daryn-brown/AuraSnap/releases/latest/download/AuraSnap-macOS.zip">
+    <img src="https://img.shields.io/badge/Download-Latest%20macOS%20Build-0A84FF?style=for-the-badge&logo=apple" alt="Download AuraSnap for macOS">
+  </a>
+  <a href="https://github.com/daryn-brown/AuraSnap/releases">
+    <img src="https://img.shields.io/badge/View-All%20Releases-1F2937?style=for-the-badge&logo=github" alt="View AuraSnap releases">
+  </a>
+</p>
+
 AuraSnap is a lightweight macOS window manager built for people who want fast, predictable window snapping without a heavy desktop overlay.
 
 It runs as a background-only menu bar app, listens for global shortcuts, and uses native macOS Accessibility APIs to move and resize windows with minimal overhead.
@@ -31,6 +40,23 @@ AuraSnap uses:
 - Background-only `LSUIElement` app
 - Built with modern Swift Concurrency
 - Designed for low idle CPU and tight memory usage
+
+## 📦 Downloading AuraSnap
+
+The button at the top of this README points to the latest packaged macOS build from GitHub Releases.
+
+Current tester flow:
+
+- Download `AuraSnap-macOS.zip`
+- Unzip it
+- Move `AuraSnap.app` into `Applications` if you want
+- Launch the app and grant Accessibility access
+
+Important first-run note:
+
+- The automated release package is currently a tester build and is not notarized yet
+- macOS may warn the first time it is opened
+- If that happens, right-click `AuraSnap.app`, choose `Open`, and confirm once
 
 ## 🛠️ Current Status
 
@@ -83,6 +109,21 @@ xcodebuild -project AuraSnap.xcodeproj \
   -configuration Debug \
   build
 ```
+
+Package a shareable ZIP locally:
+
+```bash
+chmod +x scripts/package_release.sh
+./scripts/package_release.sh
+```
+
+This creates:
+
+```text
+dist/AuraSnap-macOS.zip
+```
+
+For CI and GitHub Releases, the repo includes `.github/workflows/package-release.yml`, which builds the app on macOS and uploads the ZIP as a release asset.
 
 ## ❤️ Built for macOS
 
