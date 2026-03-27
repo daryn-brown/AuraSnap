@@ -1,2 +1,5 @@
 spec.md
 Build/
+dist/
+.build/
+*.xcarchive

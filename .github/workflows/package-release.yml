@@ -1,0 +1,38 @@
+name: Package Release
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: macos-15
+
+    steps:
+      - name: Check Out Repository
+        uses: actions/checkout@v4
+
+      - name: Build ZIP Package
+        env:
+          AURASNAP_UNSIGNED: "1"
+        run: |
+          chmod +x ./scripts/package_release.sh
+          ./scripts/package_release.sh
+
+      - name: Upload Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuraSnap-macOS
+          path: dist/AuraSnap-macOS.zip
+
+      - name: Upload Release Asset
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" dist/AuraSnap-macOS.zip --clobber
