@@ -8,9 +8,12 @@ final class AppController: ObservableObject {
     @Published private(set) var canRestore = false
     @Published private(set) var statusMessage = "Idle"
     @Published private(set) var lastLayoutSummary: String?
+    @Published private(set) var accessibilityHelpText: String?
 
     private let historyStore: LayoutHistoryStore
     private let windowManager: WindowManager
+    private var notificationObservers = [NSObjectProtocol]()
+    private var hasStarted = false
     private lazy var shortcutManager = ShortcutManager { [weak self] command in
         guard let self else {
             return
@@ -25,6 +28,7 @@ final class AppController: ObservableObject {
     ) {
         self.historyStore = historyStore
         self.windowManager = WindowManager(historyStore: historyStore)
+        self.accessibilityHelpText = AccessibilityAuthorizer.developmentAccessNote()
 
         defaults.register(defaults: [
             AppStorageKeys.gapSize: 0.0,
@@ -32,6 +36,13 @@ final class AppController: ObservableObject {
     }
 
     func start() {
+        guard !hasStarted else {
+            refreshAccessibilityAuthorization()
+            return
+        }
+
+        hasStarted = true
+        installNotificationObservers()
         shortcutManager.start()
         refreshAccessibilityAuthorization()
 
@@ -41,11 +52,15 @@ final class AppController: ObservableObject {
     }
 
     func refreshAccessibilityAuthorization() {
-        accessibilityAuthorized = AccessibilityAuthorizer.isTrusted(prompt: false)
+        accessibilityAuthorized = AccessibilityAuthorizer.isTrusted()
     }
 
     func requestAccessibilityAuthorization() {
-        accessibilityAuthorized = AccessibilityAuthorizer.isTrusted(prompt: true)
+        accessibilityAuthorized = AccessibilityAuthorizer.requestAuthorization()
+
+        if !accessibilityAuthorized {
+            statusMessage = "Approve AuraSnap in Privacy & Security > Accessibility, then reopen the menu or preferences."
+        }
     }
 
     func openAccessibilitySettings() {
@@ -127,5 +142,33 @@ final class AppController: ObservableObject {
         }
 
         return entry.summary
+    }
+
+    private func installNotificationObservers() {
+        let notificationCenter = NotificationCenter.default
+
+        notificationObservers.append(
+            notificationCenter.addObserver(
+                forName: NSApplication.didBecomeActiveNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.refreshAccessibilityAuthorization()
+                }
+            }
+        )
+
+        notificationObservers.append(
+            notificationCenter.addObserver(
+                forName: NSWorkspace.didActivateApplicationNotification,
+                object: NSWorkspace.shared,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.refreshAccessibilityAuthorization()
+                }
+            }
+        )
     }
 }

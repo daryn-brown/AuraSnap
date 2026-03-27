@@ -35,6 +35,12 @@ struct MenuBarView: View {
                     }
                 }
 
+                if let accessibilityHelpText = controller.accessibilityHelpText, !controller.accessibilityAuthorized {
+                    Text(accessibilityHelpText)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
                 Text("Gap: \(Int(gapSize)) px")
                     .font(.subheadline)
 
@@ -82,5 +88,8 @@ struct MenuBarView: View {
             .padding(14)
         }
         .frame(width: 360, height: 520)
+        .onAppear {
+            controller.refreshAccessibilityAuthorization()
+        }
     }
 }
